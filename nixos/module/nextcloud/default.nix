@@ -45,7 +45,6 @@ in
       dbuser = dbUser;
       dbhost = "/run/postgresql";
       dbname = dbName;
-      adminuser = "dadmin";
     };
   };
 

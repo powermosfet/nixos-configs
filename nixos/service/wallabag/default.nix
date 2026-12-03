@@ -198,7 +198,6 @@ in
         install -d -m 0700 -o wallabag -g wallabag ${lib.escapeShellArg cfg.backupDir}
         ${pkgs.util-linux}/bin/runuser -u wallabag -- ${prepare}
       '';
-      serviceConfig.UMask = "0022";
       serviceConfig.TimeoutStartSec = "10min";
     };
 

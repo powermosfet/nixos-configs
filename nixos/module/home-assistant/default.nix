@@ -27,7 +27,6 @@ with lib;
           };
           mobile_app = { };
         };
-        openFirewall = true;
       };
     };
   };
