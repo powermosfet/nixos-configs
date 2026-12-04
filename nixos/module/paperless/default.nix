@@ -12,6 +12,13 @@ let
   hostName = "papir.berge.id";
   dbName = "paperless";
   dbUser = config.services.paperless.user;
+  # Paperless's Gotenberg client uses the v8 PDF/A API (the `pdfa` field).
+  # Gotenberg 8.40.0 includes upstream's unoconverter, which supports
+  # --disable-update-indexes as requested by Paperless. Plain unoconv does not.
+  gotenbergV8Pkgs = import (builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/cc0a23e4567a949f024d02e3cb79852059379f43.tar.gz";
+    sha256 = "sha256-m8vJAJ93K6z9ATfN0ZyYm6pmCpLCQ9uTTJ20g5pmylg=";
+  }) { system = pkgs.stdenv.hostPlatform.system; };
   preConsumptionScript = import ./preConsumptionScript.nix {
     pkgs = pkgs;
     passwordFile = config.services.paperless.pdfPasswordFile;
@@ -38,6 +45,8 @@ in
   };
 
   config = {
+    services.gotenberg.package = gotenbergV8Pkgs.gotenberg;
+
     services.paperless = {
       enable = true;
       consumptionDirIsPublic = true;
@@ -50,6 +59,7 @@ in
         PAPERLESS_CONSUMER_ASN_BARCODE_PREFIX = "ASN";
         PAPERLESS_PRE_CONSUME_SCRIPT = "${preConsumptionScript}/bin/pdf-decrypt";
       };
+      configureTika = true;
     };
 
     services.nginx.virtualHosts."${hostName}" = {
