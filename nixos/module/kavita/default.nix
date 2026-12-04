@@ -19,7 +19,6 @@ in
   config = {
     services.kavita = {
       enable = true;
-      tokenKeyFile = "/var/lib/kavita-secrets/token-key";
       settings.IpAddresses = "127.0.0.1";
     };
 
