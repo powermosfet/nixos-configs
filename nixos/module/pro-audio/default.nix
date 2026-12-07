@@ -17,10 +17,9 @@
     soundfont-ydp-grand
     soundfont-fluid
     soundfont-arachno
-    soundfont-generaluser
+    soundfont-generaluser-gs
     lsp-plugins
     carla
-    neural-amp-modeler-lv2
     alsa-scarlett-gui
   ];
 
@@ -63,7 +62,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
 
     extraConfig = {
       pipewire."92-low-latency" = {

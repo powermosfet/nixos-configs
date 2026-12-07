@@ -48,7 +48,6 @@
     mako
     vivaldi
     chromium
-    gnome-icon-theme
   ];
 
   fonts = {
@@ -82,7 +81,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
   services.pipewire.wireplumber = {
     enable = true;
