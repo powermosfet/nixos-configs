@@ -44,6 +44,14 @@ in
       };
     };
 
+    # Validate through DNS because this service is only reachable over Tailscale.
+    security.acme.certs.${hostname} = {
+      dnsProvider = "cloudflare";
+      environmentFile = "/var/lib/acme/cloudflare.env";
+      dnsResolver = "1.1.1.1:53";
+      webroot = null;
+    };
+
     backup.paths = [ cfg.mediaLocation ];
     services.postgresqlBackup.databases = [ cfg.database.name ];
   };
