@@ -9,6 +9,7 @@
     ../../module/minecraft
     ../../module/silverbullet
     ../../module/wallabag
+    ../../module/grist
     ../../module/dnsmasq
     ../../module/home-assistant
   ];
@@ -16,6 +17,14 @@
   # Share Wallabag's explicit listener so SNI can also select SilverBullet.
   services.nginx.virtualHosts."sb.berge.id".listenAddresses =
     config.services.nginx.defaultListenAddresses ++ [ config.services.wallabag.listenAddress ];
+
+  services.nginx.virtualHosts."tabell.berge.id".listen = [
+    {
+      addr = config.services.wallabag.listenAddress;
+      port = 443;
+      ssl = true;
+    }
+  ];
 
   services.openssh = {
     enable = true;
