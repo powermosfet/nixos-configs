@@ -14,6 +14,7 @@
     ../../../module/screenshot
     ../../../module/photo
     ../../../module/syncthing
+    ../../../module/llm
   ];
 
   home.packages = [ pkgs.libreoffice ];
