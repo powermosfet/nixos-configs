@@ -1,13 +1,7 @@
-{
-  config,
-  ...
-}:
+{ ... }:
 
 let
-  cfg = config.services.mealie;
-  hostName = "mat.berge.id";
-  dbName = "mealie";
-  dbUser = "mealie";
+  tunnelId = "7b1ffcd7-abdd-47b8-9ad8-3c283115120f";
 in
 {
   imports = [
@@ -16,23 +10,20 @@ in
 
   services.mealie = {
     enable = true;
-
+    listenAddress = "127.0.0.1";
     database.createLocally = true;
-    settings = {
+    settings.BASE_URL = "https://mat.berge.id";
+  };
+
+  services.cloudflared = {
+    enable = true;
+    tunnels.${tunnelId} = {
+      credentialsFile = "/var/lib/cloudflared/${tunnelId}.token";
+      default = "http_status:404";
     };
   };
 
-  services.nginx.virtualHosts."${hostName}" = {
-    enableACME = true;
-    forceSSL = true;
-    locations = {
-      "/" = {
-        proxyPass = "http://127.0.0.1:${builtins.toString cfg.port}";
-        proxyWebsockets = true;
-      };
-    };
-  };
-  services.ddclient.domains = [ hostName ];
-
-  # services.postgresqlBackup.databases = [ dbName ];
+  # Read the credential loaded by the NixOS module as a dashboard tunnel token.
+  # systemd.services."cloudflared-tunnel-${tunnelId}".environment.TUNNEL_TOKEN_FILE =
+  #   "%d/credentials.json";
 }
