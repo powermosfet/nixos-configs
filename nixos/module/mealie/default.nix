@@ -24,6 +24,6 @@ in
   };
 
   # Read the credential loaded by the NixOS module as a dashboard tunnel token.
-  # systemd.services."cloudflared-tunnel-${tunnelId}".environment.TUNNEL_TOKEN_FILE =
-  #   "%d/credentials.json";
+  systemd.services."cloudflared-tunnel-${tunnelId}".environment.TUNNEL_TOKEN_FILE =
+    "%d/credentials.json";
 }
