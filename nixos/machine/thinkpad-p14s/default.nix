@@ -14,6 +14,7 @@
     ../../module/printing
     ../../module/gnupg
     ../../module/scanner
+    ../../module/fingerprint
   ];
 
   time.timeZone = "Europe/Oslo";
