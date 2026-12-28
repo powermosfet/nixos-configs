@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -41,7 +41,6 @@
     evince
     spotify
     chromium
-    pkgsUnstable.logseq
     alsa-utils
     pavucontrol
     shared-mime-info
